@@ -2331,3 +2331,44 @@ body.has-tabbar .ph-footer {
   font-weight: 800;
   color: var(--navy-d);
 }
+
+/* จอใหญ่ (iPad / คอมพิวเตอร์): แถบเมนูนักเรียนเป็นรายการด้านซ้าย */
+@media (min-width: 768px) {
+  body.has-tabbar #root {
+    padding-left: 232px;
+  }
+  body.has-tabbar .ph-footer {
+    padding-bottom: 28px;
+  }
+  .ph-tabbar {
+    top: 24px;
+    bottom: auto;
+    left: 16px;
+    grid-template-columns: 1fr;
+    gap: 6px;
+    width: 200px;
+    padding: 10px;
+    border-radius: 22px;
+    transform: none;
+  }
+  .ph-tabbar a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 14px;
+    font-size: 15px;
+  }
+  .ph-tabbar a:hover:not(.is-active) {
+    background: #e3e9f2;
+  }
+  .ph-tabbar__dot {
+    position: static;
+    margin-left: auto;
+    min-width: 20px;
+    height: 20px;
+    font-size: 12px;
+    line-height: 20px;
+    text-align: center;
+  }
+}
