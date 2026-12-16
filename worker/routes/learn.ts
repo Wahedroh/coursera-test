@@ -6,13 +6,14 @@ import type { Course } from "../../shared/validate";
 import { DOC_COLUMNS, DOC_ORDER, toDocInfo, type DocRow } from "../lib/documents";
 import { currentStudentId } from "../lib/session";
 import { TH_DAY, TH_DAY_MINUS } from "../lib/thaiDay";
+import { loadStreak, syncAwards } from "../lib/awards";
 
 // ฝั่งนักเรียน: รายการบท-คลิป, ข้อมูลคลิป, บันทึกความคืบหน้า (ต้องเป็นนักเรียนที่ครูยืนยันแล้ว)
 
-type Vars = { studentId: number; course: Course };
+export type Vars = { studentId: number; course: Course };
 export const learn = new Hono<{ Bindings: Env; Variables: Vars }>();
 
-const requireApproved: MiddlewareHandler<{ Bindings: Env; Variables: Vars }> = async (c, next) => {
+export const requireApproved: MiddlewareHandler<{ Bindings: Env; Variables: Vars }> = async (c, next) => {
   const id = await currentStudentId(c);
   if (id === null) return c.json({ error: "unauthorized" }, 401);
   const s = await c.env.DB.prepare("SELECT status, course FROM students WHERE id = ?1")
@@ -106,9 +107,19 @@ learn.get("/videos/:id", async (c) => {
   // คลิปของคอร์สอื่น = ไม่พบ
   if (i < 0) return c.json({ error: "not_found" }, 404);
   const v = results[i];
-  const { results: docs } = await c.env.DB.prepare(`SELECT ${DOC_COLUMNS} FROM documents d WHERE d.video_id = ?1 ORDER BY ${DOC_ORDER}`)
-    .bind(id)
-    .all<DocRow>();
+  const db = c.env.DB;
+  const [docRes, markRes, quizRes] = await db.batch([
+    db.prepare(`SELECT ${DOC_COLUMNS} FROM documents d WHERE d.video_id = ?1 ORDER BY ${DOC_ORDER}`).bind(id),
+    db.prepare("SELECT position_sec, title FROM video_marks WHERE video_id = ?1 ORDER BY position_sec, id").bind(id),
+    db
+      .prepare(
+        `SELECT (SELECT COUNT(*) FROM quiz_questions WHERE video_id = ?1) AS n,
+                (SELECT MAX(score) FROM quiz_attempts WHERE video_id = ?1 AND student_id = ?2) AS best`,
+      )
+      .bind(id, c.get("studentId")),
+  ]);
+  const docs = docRes.results as DocRow[];
+  const quiz = quizRes.results[0] as { n: number; best: number | null };
   const body: WatchVideo = {
     id: v.id,
     title: v.title,
@@ -119,6 +130,8 @@ learn.get("/videos/:id", async (c) => {
     prevId: results[i - 1]?.id ?? null,
     nextId: results[i + 1]?.id ?? null,
     documents: docs.map(toDocInfo),
+    marks: (markRes.results as { position_sec: number; title: string }[]).map((m) => ({ positionSec: m.position_sec, title: m.title })),
+    quiz: { count: quiz.n, best: quiz.n ? quiz.best : null },
   };
   return c.json(body);
 });
@@ -165,6 +178,23 @@ learn.post("/videos/:id/progress", async (c) => {
     );
   }
   stmts.push(c.env.DB.prepare(`DELETE FROM watch_daily WHERE student_id = ?1 AND day < ${TH_DAY_MINUS(7)}`).bind(c.get("studentId")));
+  if (add > 0) {
+    // ไฟเรียนต่อเนื่อง: วันนี้นับแล้ว = คงเดิม, เมื่อวานเรียน = +1, ขาดไป = เริ่มนับ 1
+    stmts.push(
+      c.env.DB.prepare(
+        `UPDATE students SET
+           streak_days = CASE WHEN streak_last_day = ${TH_DAY} THEN streak_days
+                              WHEN streak_last_day = ${TH_DAY_MINUS(1)} THEN streak_days + 1 ELSE 1 END,
+           streak_last_day = ${TH_DAY}
+         WHERE id = ?1`,
+      ).bind(c.get("studentId")),
+      c.env.DB.prepare(
+        `INSERT OR IGNORE INTO student_awards (student_id, key, title)
+         SELECT id, 'badge:streak3', 'ไฟลุก 3 วัน' FROM students WHERE id = ?1 AND streak_days >= 3
+         UNION ALL SELECT id, 'badge:streak7', 'ไฟลุก 7 วัน' FROM students WHERE id = ?1 AND streak_days >= 7`,
+      ).bind(c.get("studentId")),
+    );
+  }
   // ความยาวคลิปยังไม่รู้ → ใช้ค่าที่ตัวเล่นรายงานมา
   if (owned.duration_sec === null && dur) {
     stmts.push(c.env.DB.prepare("UPDATE videos SET duration_sec = ?1 WHERE id = ?2 AND duration_sec IS NULL").bind(dur, id));
@@ -309,7 +339,15 @@ learn.get("/home", async (c) => {
   const newVideos: HomeVideo[] = rows
     .filter((v) => v.is_new === 1)
     .map((v) => ({ id: v.id, title: v.title, chapterNo: chapterNo.get(v.chapter_id)!, durationSec: v.duration_sec }));
+  const [streak, awards] = await Promise.all([loadStreak(db, me), syncAwards(db, me, course)]);
+  // เกียรติบัตรที่ได้ล่าสุดภายใน 7 วัน (แถบแจ้งบนหน้าแรก)
+  const fresh = awards.certificates
+    .filter((x) => x.earnedAt !== null && x.earnedAt > Date.now() / 1000 - 7 * 86400)
+    .sort((x, y) => y.earnedAt! - x.earnedAt!)[0];
   const body: HomeData = {
+    streak,
+    badges: awards.badges,
+    newCert: fresh ? { key: fresh.key, title: fresh.title, kind: fresh.kind, earnedAt: fresh.earnedAt! } : null,
     resume: resumeRow ? toResume(resumeRow) : null,
     stats: { done, total: rows.length, weekSeconds: (week.results[0] as { n: number }).n },
     alerts: { newAnswers: (answers.results[0] as { n: number }).n, inProgress },
