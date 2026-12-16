@@ -71,12 +71,12 @@ export async function syncAwards(db: D1Database, studentId: number, course: Cour
   const ensure = (key: string, title: string, now: boolean) => {
     if (now && !owned.has(key)) earnNow.push({ key, title });
   };
-  for (const c of chapters) {
+  for (const [i, c] of chapters.entries()) {
     const x = per.get(c.id)!;
     if (x.total === 0) continue; // บทที่ยังไม่มีคลิป ไม่มีเกียรติบัตร
     const key = `cert:chapter:${c.id}`;
     ensure(key, c.title, chapterDone(c.id));
-    certs.push({ key, kind: "chapter", title: c.title, earnedAt: null, done: x.done, total: x.total });
+    certs.push({ key, kind: "chapter", chapterNo: i + 1, title: c.title, earnedAt: null, done: x.done, total: x.total });
   }
   if (courseDone.total > 0) {
     const key = `cert:course:${course}`;

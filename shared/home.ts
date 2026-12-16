@@ -16,7 +16,7 @@ export type HomeData = {
   streak: Streak;
   badges: Badge[];
   /** เกียรติบัตรที่ได้ล่าสุดภายใน 7 วัน */
-  newCert: { key: string; title: string; kind: "chapter" | "course"; earnedAt: number } | null;
+  newCert: { key: string; title: string; kind: "chapter" | "course"; chapterNo?: number; earnedAt: number } | null;
   resume: HomeResume | null;
   stats: { done: number; total: number; weekSeconds: number };
   alerts: { newAnswers: number; inProgress: number };

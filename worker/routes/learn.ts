@@ -347,7 +347,7 @@ learn.get("/home", async (c) => {
   const body: HomeData = {
     streak,
     badges: awards.badges,
-    newCert: fresh ? { key: fresh.key, title: fresh.title, kind: fresh.kind, earnedAt: fresh.earnedAt! } : null,
+    newCert: fresh ? { key: fresh.key, title: fresh.title, kind: fresh.kind, chapterNo: fresh.chapterNo, earnedAt: fresh.earnedAt! } : null,
     resume: resumeRow ? toResume(resumeRow) : null,
     stats: { done, total: rows.length, weekSeconds: (week.results[0] as { n: number }).n },
     alerts: { newAnswers: (answers.results[0] as { n: number }).n, inProgress },

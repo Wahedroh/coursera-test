@@ -8,6 +8,8 @@ import { HomePage } from "./pages/HomePage";
 import { LoginPage } from "./pages/LoginPage";
 import { MyQuestionsPage } from "./pages/MyQuestionsPage";
 import { ProfilePage } from "./pages/ProfilePage";
+import { CertificatesPage } from "./pages/CertificatesPage";
+import { QuizPage } from "./pages/QuizPage";
 import { RegisterPage } from "./pages/RegisterPage";
 import { StudentHomePage } from "./pages/StudentHomePage";
 import { WatchPage } from "./pages/WatchPage";
@@ -17,6 +19,8 @@ type Auth = { state: "loading" } | { state: "guest"; notice?: string } | { state
 const KICKED = "บัญชีนี้ถูกเข้าใช้จากเครื่องอื่น หรือหมดเวลาใช้งาน กรุณาเข้าสู่ระบบใหม่";
 const GUEST_PATHS = ["/login", "/register"];
 const WATCH_PATH = /^\/watch\/(\d+)$/;
+const QUIZ_PATH = /^\/watch\/(\d+)\/quiz$/;
+const CERT_PATH = /^\/certificates(?:\/([^/]+))?$/;
 /** หน้าที่นักเรียนแต่ละสถานะเปิดได้ (นอกจากหน้าดูคลิป) */
 const APPROVED_PATHS = ["/", "/clips", "/questions", "/account", "/account/password"];
 const OTHER_PATHS = ["/", "/account/password"];
@@ -28,7 +32,7 @@ export function App() {
   authRef.current = auth;
   // หน้าล่าสุดก่อนเข้าดูคลิป: ปุ่ม "← กลับ" ในหน้าดูคลิปพากลับไปที่นี่
   const backTo = useRef("/");
-  if (!WATCH_PATH.test(path)) backTo.current = path + (path === "/clips" ? window.location.search : "");
+  if (!WATCH_PATH.test(path) && !QUIZ_PATH.test(path)) backTo.current = path + (path === "/clips" ? window.location.search : "");
 
   const loadMe = useCallback(async () => {
     try {
@@ -58,7 +62,9 @@ export function App() {
     if (auth.state === "guest" && !GUEST_PATHS.includes(path)) navigate("/login", true);
     if (auth.state === "student") {
       const approved = auth.me.status === "approved";
-      const allowed = approved ? APPROVED_PATHS.includes(path) || WATCH_PATH.test(path) : OTHER_PATHS.includes(path);
+      const allowed = approved
+        ? APPROVED_PATHS.includes(path) || WATCH_PATH.test(path) || QUIZ_PATH.test(path) || CERT_PATH.test(path)
+        : OTHER_PATHS.includes(path);
       if (!allowed) navigate("/", true);
     }
   }, [auth, path]);
@@ -82,6 +88,11 @@ export function App() {
       page = <AccountPage backTo={approved ? "/account" : "/"} onAuthError={authError} />;
     } else if (!approved) {
       page = <HomePage me={auth.me} onLogout={logout} />;
+    } else if (QUIZ_PATH.test(path)) {
+      page = <QuizPage key={path} videoId={Number(path.match(QUIZ_PATH)![1])} onAuthError={authError} />;
+    } else if (CERT_PATH.test(path)) {
+      const k = path.match(CERT_PATH)![1];
+      page = <CertificatesPage key={path} me={auth.me} certKey={k ? decodeURIComponent(k) : undefined} onAuthError={authError} />;
     } else if (watch) {
       // ?t=วินาที → เปิดตรงนาทีนั้น (เช่น จากหน้าคำถามของฉัน); ค่าที่ไม่ใช่จำนวนเต็มบวกไม่สนใจ
       const t = new URLSearchParams(window.location.search).get("t");

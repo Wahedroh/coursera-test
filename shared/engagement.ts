@@ -40,6 +40,8 @@ export type Certificate = {
   /** cert:chapter:<id> | cert:course:<course> */
   key: string;
   kind: "chapter" | "course";
+  /** ลำดับบทในคอร์ส (เฉพาะเกียรติบัตรบท) */
+  chapterNo?: number;
   /** ชื่อบท (หรือชื่อคอร์ส) */
   title: string;
   earnedAt: number | null;

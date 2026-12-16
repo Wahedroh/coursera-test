@@ -3,6 +3,8 @@ import { DOC_KINDS, type WatchVideo } from "../../shared/content";
 import type { Me } from "../../shared/validate";
 import { ProtectedPlayer, type PlayerControl, type ProgressReport } from "../components/ProtectedPlayer";
 import { QuestionPanel } from "../components/QuestionPanel";
+import { ClipToc } from "../components/ClipToc";
+import { NotesPanel } from "../components/NotesPanel";
 import { api, ApiError } from "../lib/api";
 import { navigate } from "../lib/router";
 
@@ -63,6 +65,7 @@ export function WatchPage({ me, videoId, jumpTo, backTo, onAuthError }: Props) {
             watermark={`${me.firstName} ${me.lastName} ${me.studentPhone}`}
             onProgress={save}
             controlRef={player}
+            marks={video.marks.map((m) => m.positionSec)}
           />
           <section className="ph-card ph-watch__info">
             <p className="ph-watch__chapter">{video.chapterTitle}</p>
@@ -102,6 +105,29 @@ export function WatchPage({ me, videoId, jumpTo, backTo, onAuthError }: Props) {
               </button>
             </div>
           </section>
+          <ClipToc key={`toc${video.id}`} marks={video.marks} player={player} />
+          {video.quiz.count > 0 ? (
+            <button
+              type="button"
+              className="ph-quiz-cta"
+              onClick={() => {
+                navigate(`/watch/${video.id}/quiz`);
+                window.scrollTo(0, 0);
+              }}
+            >
+              <span className="ph-quiz-cta__i" aria-hidden="true">
+                📝
+              </span>
+              <span className="ph-quiz-cta__b">
+                <span className="ph-quiz-cta__t">แบบทดสอบท้ายคลิป · {video.quiz.count} ข้อ</span>
+                <span className="ph-quiz-cta__s">
+                  {video.quiz.best === null ? "ยังไม่เคยทำ · ทำซ้ำได้" : `คะแนนสูงสุด ${video.quiz.best}/${video.quiz.count} · ทำซ้ำได้`}
+                </span>
+              </span>
+              <span className="ph-quiz-cta__go">{video.quiz.best === null ? "เริ่มทำ" : "ทำอีกครั้ง"}</span>
+            </button>
+          ) : null}
+          <NotesPanel key={`n${video.id}`} videoId={video.id} player={player} onAuthError={onAuthError} />
           <QuestionPanel key={`q${video.id}`} videoId={video.id} player={player} onAuthError={onAuthError} />
         </>
       ) : null}

@@ -33,6 +33,12 @@ export function ProfilePage({ me, onLogout }: Props) {
           </dl>
         </Card>
         <div className="ph-alerts">
+          <button type="button" className="ph-acct-row" onClick={() => navigate("/certificates")}>
+            <span>🎓 เกียรติบัตรของฉัน</span>
+            <span className="ph-alert-row__go" aria-hidden="true">
+              ›
+            </span>
+          </button>
           <button type="button" className="ph-acct-row" onClick={() => navigate("/account/password")}>
             <span>🔑 เปลี่ยนรหัสผ่าน</span>
             <span className="ph-alert-row__go" aria-hidden="true">

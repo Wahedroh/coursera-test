@@ -18,6 +18,8 @@ type Props = {
   onProgress: (r: ProgressReport) => void;
   onEnded?: () => void;
   controlRef?: { current: PlayerControl | null };
+  /** เวลาของช่วงในสารบัญคลิป (วินาที) แสดงเป็นขีดบนแถบเวลา */
+  marks?: number[];
 };
 
 const SPEEDS = [0.75, 1, 1.25, 1.5, 2];
@@ -31,7 +33,7 @@ const fmt = (s: number) => {
   return h ? `${h}:${String(m).padStart(2, "0")}:${sec}` : `${m}:${sec}`;
 };
 
-export function ProtectedPlayer({ youtubeId, startAt, watermark, onProgress, onEnded, controlRef }: Props) {
+export function ProtectedPlayer({ youtubeId, startAt, watermark, onProgress, onEnded, controlRef, marks = [] }: Props) {
   const wrapRef = useRef<HTMLDivElement>(null);
   const hostRef = useRef<HTMLDivElement>(null);
   const playerRef = useRef<YTPlayer | null>(null);
@@ -253,6 +255,7 @@ export function ProtectedPlayer({ youtubeId, startAt, watermark, onProgress, onE
         <span className="ph-player__time">
           {fmt(time)} / {fmt(duration)}
         </span>
+        <span className="ph-seekwrap">
         <input
           className="ph-player__seek"
           type="range"
@@ -264,6 +267,12 @@ export function ProtectedPlayer({ youtubeId, startAt, watermark, onProgress, onE
           disabled={!ready}
           aria-label="เลื่อนตำแหน่งคลิป"
         />
+        {duration > 0
+          ? marks
+              .filter((m) => m < duration)
+              .map((m) => <span key={m} className="ph-mark" style={{ left: `${(m / duration) * 100}%` }} aria-hidden="true" />)
+          : null}
+        </span>
         <select
           className="ph-player__speed"
           value={speed}

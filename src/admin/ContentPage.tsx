@@ -13,6 +13,7 @@ import {
 } from "../../shared/content";
 import { COURSES, type Course } from "../../shared/validate";
 import { Sortable } from "../components/Sortable";
+import { MarksPanel, QuizPanel } from "./ClipExtras";
 import { api, ApiError } from "../lib/api";
 
 const fmtDur = (s: number | null) => (s ? `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}` : "ยังไม่ทราบความยาว");
@@ -208,7 +209,8 @@ function VideoRow({ v, handle, run }: { v: AdminVideo; handle: ReactNode; run: R
   const [title, setTitle] = useState(v.title);
   const [link, setLink] = useState(`https://youtu.be/${v.youtubeId}`);
   const [err, setErr] = useState("");
-  const [docsOpen, setDocsOpen] = useState(false);
+  const [open, setOpen] = useState<"" | "docs" | "marks" | "quiz">("");
+  const toggle = (k: "docs" | "marks" | "quiz") => setOpen((o) => (o === k ? "" : k));
 
   return (
     <div className="ph-vrow">
@@ -251,8 +253,14 @@ function VideoRow({ v, handle, run }: { v: AdminVideo; handle: ReactNode; run: R
             </span>
           </div>
           <div className="ph-vrow__actions">
-            <button type="button" className="ph-btn ph-btn--sm ph-btn--ghost" onClick={() => setDocsOpen((o) => !o)}>
+            <button type="button" className="ph-btn ph-btn--sm ph-btn--ghost" aria-expanded={open === "docs"} onClick={() => toggle("docs")}>
               เอกสาร ({v.documents.length})
+            </button>
+            <button type="button" className="ph-btn ph-btn--sm ph-btn--ghost" aria-expanded={open === "marks"} onClick={() => toggle("marks")}>
+              สารบัญ ({v.marks.length})
+            </button>
+            <button type="button" className="ph-btn ph-btn--sm ph-btn--ghost" aria-expanded={open === "quiz"} onClick={() => toggle("quiz")}>
+              แบบทดสอบ ({v.quiz.length})
             </button>
             <button type="button" className="ph-btn ph-btn--sm ph-btn--ghost" onClick={() => setEditing(true)}>
               แก้ไข
@@ -271,7 +279,9 @@ function VideoRow({ v, handle, run }: { v: AdminVideo; handle: ReactNode; run: R
           </div>
         </>
       )}
-      {docsOpen ? <DocsPanel v={v} run={run} /> : null}
+      {open === "docs" ? <DocsPanel v={v} run={run} /> : null}
+      {open === "marks" ? <MarksPanel v={v} run={run} /> : null}
+      {open === "quiz" ? <QuizPanel v={v} run={run} /> : null}
     </div>
   );
 }

@@ -2372,3 +2372,459 @@ body.has-tabbar .ph-footer {
     text-align: center;
   }
 }
+
+/* ---------- แบบทดสอบ · ไฟเรียนต่อเนื่อง · เหรียญ · สารบัญคลิป · เกียรติบัตร · โน้ต ---------- */
+.ph-sec-h {
+  margin: 0;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--navy-d);
+}
+.ph-chipt {
+  display: inline-block;
+  padding: 0 7px;
+  border: 0;
+  border-radius: 6px;
+  background: var(--navy);
+  color: #fff;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.ph-lock {
+  color: #50607a;
+  font-size: 12px;
+  font-weight: 600;
+}
+.ph-hot {
+  color: #c62828;
+  font-weight: 700;
+}
+
+/* ไฟเรียนต่อเนื่อง */
+.ph-streak {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 16px;
+  border-radius: 18px;
+  background: linear-gradient(180deg, #f7f7f5, #efefec);
+  color: var(--navy-d);
+  box-shadow: var(--card-shadow);
+}
+.ph-streak__fire {
+  font-size: 34px;
+  line-height: 1;
+}
+.ph-streak__b {
+  display: grid;
+  flex: 1;
+  gap: 6px;
+  min-width: 0;
+}
+.ph-streak__t {
+  font-size: 17px;
+  font-weight: 800;
+}
+.ph-streak__t b {
+  color: var(--orange);
+  font-size: 22px;
+}
+.ph-streak__days {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.ph-streak__d {
+  display: grid;
+  place-items: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #e3e7ee;
+  color: #8a96a8;
+  font-size: 11px;
+  font-weight: 700;
+}
+.ph-streak__d.is-on {
+  background: var(--orange);
+  color: #fff;
+}
+.ph-streak__d.is-today {
+  box-shadow: 0 0 0 3px var(--yellow);
+}
+
+/* เหรียญ */
+.ph-badges {
+  display: grid;
+  gap: 10px;
+}
+.ph-badges__row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px 6px;
+}
+.ph-medal {
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  color: var(--navy-d);
+  font-size: 11px;
+  font-weight: 700;
+  text-align: center;
+}
+.ph-medal__i {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 30%, #ffe18a, var(--yellow) 60%, #d99800);
+  box-shadow: 0 0 0 2px var(--navy), 0 4px 8px rgba(0, 0, 0, 0.25);
+  font-size: 26px;
+}
+.ph-medal.is-locked {
+  color: #8a96a8;
+}
+.ph-medal.is-locked .ph-medal__i {
+  background: #dfe3ea;
+  box-shadow: 0 0 0 2px #b7c0cd;
+  filter: grayscale(1);
+  opacity: 0.55;
+}
+
+/* แถบเกียรติบัตรใหม่ */
+.ph-cert-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border: 2px solid var(--yellow);
+  border-radius: 18px;
+  background: linear-gradient(90deg, #fff4d6, #ffe7b8);
+  color: var(--navy-d);
+  font-weight: 700;
+}
+.ph-cert-banner > span:nth-child(2) {
+  flex: 1;
+}
+
+/* ขีดสารบัญบนแถบเวลา */
+.ph-seekwrap {
+  position: relative;
+  display: flex;
+  flex: 1;
+  align-items: center;
+  min-width: 0;
+}
+.ph-seekwrap .ph-player__seek {
+  width: 100%;
+}
+.ph-mark {
+  position: absolute;
+  top: 50%;
+  width: 4px;
+  height: 14px;
+  margin: -7px 0 0 -2px;
+  border-radius: 2px;
+  background: var(--yellow);
+  pointer-events: none;
+}
+
+/* สารบัญคลิป */
+.ph-toc {
+  display: grid;
+  gap: 6px;
+}
+.ph-toc__item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--navy-d);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.ph-toc__item.is-now {
+  background: #fff4d6;
+  box-shadow: inset 4px 0 0 var(--orange);
+}
+.ph-toc__t {
+  flex: 0 0 auto;
+  min-width: 52px;
+  padding: 2px 8px;
+  border-radius: 8px;
+  background: var(--navy);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* การ์ดแบบทดสอบใต้คลิป */
+.ph-quiz-cta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  margin-top: 14px;
+  padding: 14px 16px;
+  border: 3px solid #fff;
+  border-radius: 18px;
+  background: linear-gradient(120deg, var(--navy), #2a4f8a 60%, var(--orange) 140%);
+  color: #fff;
+  font: inherit;
+  text-align: left;
+  box-shadow: var(--card-shadow);
+  cursor: pointer;
+}
+.ph-quiz-cta__i {
+  font-size: 30px;
+}
+.ph-quiz-cta__b {
+  display: grid;
+  flex: 1;
+  gap: 2px;
+  min-width: 0;
+}
+.ph-quiz-cta__t {
+  font-size: 17px;
+  font-weight: 800;
+}
+.ph-quiz-cta__s {
+  font-size: 13px;
+  opacity: 0.9;
+}
+.ph-quiz-cta__go {
+  flex: 0 0 auto;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: var(--yellow);
+  color: var(--navy-d);
+  font-weight: 800;
+}
+.ph-toc-card,
+.ph-notes {
+  margin-top: 14px;
+}
+
+/* หน้าทำแบบทดสอบ */
+.ph-quiz {
+  display: grid;
+  gap: 12px;
+  margin-top: 14px;
+}
+.ph-quiz__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: #50607a;
+  font-size: 13px;
+  font-weight: 700;
+}
+.ph-quiz__dots {
+  display: flex;
+  gap: 5px;
+}
+.ph-quiz__dot {
+  width: 22px;
+  height: 6px;
+  border-radius: 3px;
+  background: #dfe3ea;
+}
+.ph-quiz__dot.ok {
+  background: #2e7d32;
+}
+.ph-quiz__dot.ng {
+  background: #c62828;
+}
+.ph-quiz__dot.now {
+  background: var(--orange);
+}
+.ph-quiz__q {
+  margin: 0;
+  color: var(--navy-d);
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.ph-opt {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 12px 14px;
+  border: 2px solid #dfe5ee;
+  border-radius: 14px;
+  background: #fff;
+  color: var(--navy-d);
+  font: inherit;
+  font-size: 15px;
+  text-align: left;
+  cursor: pointer;
+}
+.ph-opt:disabled {
+  cursor: default;
+  opacity: 1;
+}
+.ph-opt__k {
+  display: grid;
+  flex: 0 0 28px;
+  place-items: center;
+  height: 28px;
+  border-radius: 50%;
+  background: #eef2f7;
+  color: var(--navy-d);
+  font-weight: 800;
+}
+.ph-opt__t {
+  flex: 1;
+  overflow-wrap: anywhere;
+}
+.ph-opt__tag {
+  flex: 0 0 auto;
+  font-size: 13px;
+  font-weight: 700;
+}
+.ph-opt.is-right {
+  border-color: #2e7d32;
+  background: #e8f5e9;
+}
+.ph-opt.is-right .ph-opt__k {
+  background: #2e7d32;
+  color: #fff;
+}
+.ph-opt.is-wrong {
+  border-color: #c62828;
+  background: #fdecea;
+}
+.ph-opt.is-wrong .ph-opt__k {
+  background: #c62828;
+  color: #fff;
+}
+.ph-explain {
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: #e3f1e6;
+  color: #1b5e20;
+  font-size: 14px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+}
+.ph-score {
+  display: grid;
+  justify-items: center;
+  gap: 6px;
+  margin-top: 14px;
+  padding: 18px 16px;
+  border: 2px solid var(--yellow);
+  border-radius: 18px;
+  background: linear-gradient(180deg, #fff8e5, #fff1cc);
+  color: var(--navy-d);
+  text-align: center;
+}
+.ph-score b {
+  font-size: 44px;
+  font-weight: 900;
+  line-height: 1.1;
+}
+.ph-quiz-best {
+  margin-top: 10px;
+  color: #fff;
+  text-align: center;
+}
+
+/* โน้ต */
+.ph-note-item {
+  display: grid;
+  gap: 4px;
+  padding: 8px 10px;
+  border-left: 4px solid var(--yellow);
+  border-radius: 10px;
+  background: #fff;
+  color: var(--navy-d);
+  font-size: 14px;
+}
+.ph-note-item .meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  color: #50607a;
+  font-size: 12px;
+}
+.ph-note-del {
+  margin-left: auto;
+  font-size: 12px;
+}
+
+/* เกียรติบัตร */
+.ph-cert-canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 14px;
+  box-shadow: var(--card-shadow);
+}
+.ph-certs {
+  display: grid;
+  gap: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border-radius: 14px;
+  background: #fff;
+  list-style: none;
+}
+.ph-certs li + li {
+  border-top: 1px solid #e3e7ee;
+}
+.ph-alert-row.is-locked {
+  cursor: default;
+  opacity: 0.7;
+}
+
+/* หน้าครู: สารบัญ + แบบทดสอบ */
+.ph-mark-time {
+  width: 90px;
+  flex: 0 0 auto;
+}
+.ph-quiz-form {
+  display: grid;
+  gap: 6px;
+  margin-top: 4px;
+  padding-top: 8px;
+  border-top: 1px dashed #c9d3e0;
+}
+.ph-quiz-choice {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ph-quiz-choice input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  accent-color: #2e7d32;
+}
+.ph-quiz-choice .ph-input {
+  flex: 1;
+}
+.ph-cert-actions {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.ph-cert-actions .ph-btn {
+  width: 100%;
+}

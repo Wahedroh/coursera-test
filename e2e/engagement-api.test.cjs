@@ -91,6 +91,7 @@ run(async (b) => {
   let aw = (await api(s, '/awards')).body;
   const ch1 = aw.certificates.find((x) => x.key === 'cert:chapter:1'); const ch2 = aw.certificates.find((x) => x.key === 'cert:chapter:2'); const crs = aw.certificates.find((x) => x.kind === 'course');
   check(`รายการเกียรติบัตร: บท 1 ได้แล้ว, บท 2 ยัง (0/2), จบคอร์ส ยัง (2/4) (${JSON.stringify(aw.certificates)})`, ch1.earnedAt > 0 && ch2.earnedAt === null && ch2.done === 0 && ch2.total === 2 && crs.earnedAt === null && crs.done === 2 && crs.total === 4);
+  check(`เกียรติบัตรบอกเลขบทตามลำดับในคอร์ส (บท 1 = 1, กฎของนิวตัน = 3) (${ch1.chapterNo}, ${ch2.chapterNo})`, ch1.chapterNo === 1 && ch2.chapterNo === 3);
   check('บทที่ไม่มีคลิปไม่มีเกียรติบัตร', !aw.certificates.some((x) => x.title === 'บทว่าง'));
   sql(`INSERT INTO quiz_attempts (student_id, video_id, score, total, answers) VALUES (${me}, 3, 1, 1, '{}')`);
   sql(`INSERT INTO progress (student_id, video_id, last_position_sec, max_position_sec, watch_seconds, last_watched_at) VALUES (${me},3,295,295,300,unixepoch()),(${me},4,295,295,300,unixepoch()) ON CONFLICT (student_id, video_id) DO UPDATE SET max_position_sec = 295`);
