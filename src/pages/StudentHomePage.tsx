@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import type { HomeData } from "../../shared/home";
 import { COURSES, type Me } from "../../shared/validate";
 import { AnnouncementList } from "../components/AnnouncementList";
+import { BadgesCard, CertBanner, StreakCard } from "../components/Rewards";
 import { StickerTitle } from "../components/StickerTitle";
 import { StudentShell } from "../components/StudentShell";
 import { api, ApiError } from "../lib/api";
@@ -68,6 +69,9 @@ export function StudentHomePage({ me, onAuthError }: Props) {
           </button>
         ) : null}
 
+        {data ? <StreakCard streak={data.streak} /> : null}
+        {data?.newCert ? <CertBanner cert={data.newCert} /> : null}
+
         {data && data.stats.total > 0 ? (
           <div className="ph-kpis">
             <button type="button" className="ph-kpi" onClick={() => go("/clips")}>
@@ -125,6 +129,8 @@ export function StudentHomePage({ me, onAuthError }: Props) {
             ) : null}
           </div>
         ) : null}
+
+        {data ? <BadgesCard badges={data.badges} /> : null}
 
         <AnnouncementList limit={2} />
 

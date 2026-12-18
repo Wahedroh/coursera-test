@@ -4,6 +4,7 @@ import "./theme/fonts";
 import "./theme/tokens.css";
 import "./theme/base.css";
 import "./theme/components.css";
+import "./theme/glass.css";
 import { App } from "./App";
 import { AdminApp } from "./admin/AdminApp";
 import { PageBackground } from "./components/PageBackground";

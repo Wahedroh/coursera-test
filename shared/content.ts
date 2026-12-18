@@ -1,3 +1,4 @@
+import type { ClipMark, AdminMark, QuizQuestion, QuizStats } from "./engagement";
 import type { Course } from "./validate";
 
 /** ดึง YouTube video ID (11 ตัว) จากลิงก์แบบต่าง ๆ หรือจาก ID ตรง ๆ */
@@ -61,6 +62,9 @@ export type AdminVideo = {
   youtubeId: string;
   durationSec: number | null;
   documents: DocumentInfo[];
+  marks: AdminMark[];
+  quiz: QuizQuestion[];
+  quizStats: QuizStats;
 };
 export type AdminChapter = { id: number; title: string; videos: AdminVideo[] };
 /** เอกสารเรียนของคอร์ส (ไม่ผูกกับคลิป) */
@@ -103,6 +107,10 @@ export type WatchVideo = {
   prevId: number | null;
   nextId: number | null;
   documents: DocumentInfo[];
+  /** สารบัญคลิป */
+  marks: ClipMark[];
+  /** แบบทดสอบท้ายคลิป: จำนวนข้อ + คะแนนสูงสุดของฉัน */
+  quiz: { count: number; best: number | null };
 };
 
 /** ดูค้าง = ยังไม่จบ และเคยดูไปแล้วบ้าง (เปิดแล้วออกที่ 0:00 ไม่นับ) — ใช้ทั้งหน้าแรกและหน้าคลิปทั้งหมด */
