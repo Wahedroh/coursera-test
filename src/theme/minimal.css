@@ -1,0 +1,182 @@
+/* ดีไซน์ "สว่าง เรียบ" (มินิมอล): ชั้นบนสุด ทับธีม Physics Head
+   พื้นเทาอ่อน การ์ดขาวเส้นขอบบาง หัวข้อตัวกรมมีขีดเหลือง — คงสีกรม/เหลือง/ส้ม ฟอนต์ และการจัดวางหน้าเดิม
+   โหลดหลัง components.css — ลบ import ใน main.tsx = กลับเป็นธีมเดิม */
+:root {
+  --min-bg: #f4f5f7;
+  --min-card: #fff;
+  --min-line: #e6e9ef;
+  --min-line-2: #d6dbe4;
+  --min-soft: #f7f8fa;
+  --min-muted: #50607a;
+  --min-shadow: 0 1px 2px rgba(16, 24, 40, 0.05);
+}
+
+/* พื้นหลัง: เทาอ่อนเรียบ ไม่มีคลื่น/จุดลาย */
+body,
+body::before {
+  background: var(--min-bg);
+}
+.ph-wave {
+  display: none;
+}
+
+/* หัวข้อ: ตัวกรมธรรมดา ชิดซ้าย ขีดเหลืองใต้บรรทัดล่าง (แทนสติกเกอร์) */
+.ph-title {
+  text-align: left;
+  margin-bottom: 14px;
+}
+.ph-stk::before,
+.ph-stk::after {
+  display: none;
+}
+.ph-stk--top,
+.ph-title--sm .ph-stk--top {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--min-muted);
+}
+.ph-stk--bottom,
+.ph-title--sm .ph-stk--bottom {
+  padding: 0 2px;
+  font-size: 34px;
+  color: var(--navy-d);
+  background: linear-gradient(transparent 64%, rgba(247, 184, 31, 0.6) 64%);
+}
+.ph-subtitle {
+  margin-top: 8px;
+  padding: 2px 14px 4px;
+  border: 0;
+  background: #e8eef7;
+  color: var(--navy);
+  font-size: 15px;
+  box-shadow: none;
+}
+
+/* การ์ด: ขาวทึบ เส้นขอบบาง เงาเบามาก */
+.ph-card,
+.ph-kpi,
+.ph-alerts,
+.ph-streak,
+.ph-crow,
+.ph-score,
+.ph-inbox__item,
+.ph-btn--light,
+.ph-chap-done,
+.ph-cert-banner,
+.ph-empty {
+  border: 1px solid var(--min-line);
+  background: var(--min-card);
+  box-shadow: var(--min-shadow);
+  color: var(--navy-d);
+}
+.ph-card {
+  border-radius: 20px;
+}
+.ph-cert-banner {
+  border-color: #f7d77a;
+  background: #fff8e5;
+}
+.ph-chap-done {
+  border-style: dashed;
+  border-color: var(--min-line-2);
+}
+.ph-btn--light {
+  color: var(--navy);
+}
+/* ของที่อยู่ในการ์ด: พื้นเทาจาง */
+.ph-toc__item,
+.ph-q,
+.ph-note-item,
+.ph-opt,
+.ph-announce__item,
+.ph-vrow {
+  border-color: #eceff3;
+  background: var(--min-soft);
+}
+.ph-input {
+  border-color: var(--min-line-2);
+  box-shadow: none;
+}
+
+/* การ์ดสีกรม (เรียนต่อ / แบบทดสอบ): กรมเรียบ ไม่ไล่สี */
+.ph-hero,
+.ph-quiz-cta {
+  border: 0;
+  background: var(--navy);
+  box-shadow: 0 1px 2px rgba(16, 24, 40, 0.1);
+}
+.ph-hero__tile {
+  box-shadow: none;
+}
+.ph-player {
+  box-shadow: 0 1px 3px rgba(16, 24, 40, 0.15);
+}
+
+/* ปุ่มหลัก: กรมเรียบ ไม่มีเงานูน */
+.ph-btn {
+  box-shadow: none;
+}
+
+/* ตัวหนังสือที่เคยเป็นสีขาวบนพื้นกรม → กรม/เทาเข้ม */
+.ph-group-h,
+.ph-group-h h2 {
+  color: var(--navy-d);
+  text-shadow: none;
+}
+.ph-group-h p {
+  color: var(--min-muted);
+  opacity: 1;
+}
+.ph-footer,
+.ph-footer__links a {
+  color: var(--min-muted);
+}
+.ph-footer b {
+  color: #b07d00;
+}
+.ph-quiz-best,
+.ph-pager {
+  color: var(--min-muted);
+}
+.ph-pager .ph-btn--ghost {
+  border-color: var(--min-line-2);
+  color: var(--navy);
+}
+
+/* แท็บ / เมนูหลังบ้าน: ปุ่มขาวขอบเทา ที่เลือกอยู่เป็นกรม */
+.ph-tab,
+.ph-adminnav__link {
+  border: 1px solid var(--min-line-2);
+  background: #fff;
+  color: var(--navy);
+  box-shadow: none;
+}
+.ph-tab.is-active,
+.ph-adminnav__link.is-active {
+  border-color: var(--navy);
+  background: var(--navy);
+  color: #fff;
+}
+.ph-tab.is-active .ph-count {
+  background: #fff;
+  color: var(--navy);
+}
+
+/* เมนูล่างจอ / เมนูข้าง: การ์ดขาว ปุ่มที่เลือกเป็นกรม */
+.ph-tabbar {
+  border: 1px solid var(--min-line);
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(16, 24, 40, 0.08);
+}
+.ph-tabbar a.is-active {
+  background: var(--navy);
+}
+
+/* เหรียญ: ขอบบางลง */
+.ph-medal__i {
+  border-width: 2px;
+  box-shadow: 0 0 0 1px #e0c060;
+}
+.ph-medal.is-locked .ph-medal__i {
+  box-shadow: 0 0 0 1px #d0d6df;
+}
